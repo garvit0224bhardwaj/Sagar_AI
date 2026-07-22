@@ -1,0 +1,30 @@
+# SAGAR-AI :: Dependencies
+# Install with: pip install -r requirements.txt
+
+# core
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
+
+# GDELT ingestion
+gdelt>=0.1.10.6          # Event table pulls (Goldstein scores) - Mode: event
+beautifulsoup4>=4.12     # PPAC scrape fallback for Indian crude basket
+
+# price ingestion
+yfinance>=0.2.40         # Brent crude (ticker BZ=F), free, no API key
+
+# --- Step 3 (Feature Engineering & Risk Model) ---
+xgboost>=2.0             # Primary gradient-boosted risk model
+lightgbm>=4.0            # Secondary gradient-boosted model (compared vs XGBoost)
+scikit-learn>=1.3        # Logistic regression baseline + StandardScaler + metrics
+matplotlib>=3.7          # Feature importance plots + backtest charts
+shap>=0.44               # SHAP explainability — tree-based SHAP for XGBoost/LightGBM
+
+# --- Step 4 (Rerouting Engine) — coming next ---
+# No additional deps beyond above
+
+# --- Step 5 (Dashboard & Engine API) ---
+fastapi>=0.100.0
+uvicorn>=0.22.0
+python-dotenv>=1.0.0
+

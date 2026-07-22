@@ -1,0 +1,356 @@
+{
+  "_metadata": {
+    "description": "Core geospatial data model: which commodities flow through which corridor, from/to which ports, and the exposure quantification. This is the bridge between the risk score (Module 2) and the impact statement shown to users (Module 5). Each flow record represents a major commodity trade lane.",
+    "last_updated": "2026-07-06",
+    "flow_direction_codes": {
+      "IMPORT": "India importing from foreign origin via this corridor",
+      "EXPORT": "India exporting to foreign destination via this corridor",
+      "BOTH": "Significant flows in both directions"
+    },
+    "exposure_level_codes": {
+      "critical": ">70% of India's total volume of this commodity at risk",
+      "high": "40–70% at risk",
+      "moderate": "15–40% at risk",
+      "low": "<15% at risk"
+    },
+    "sources": [
+      "PRD Section 7.6",
+      "PPAC: Petroleum Planning & Analysis Cell, MoPNG",
+      "DGCI&S (Directorate General of Commercial Intelligence & Statistics)",
+      "Indian Ports Association traffic data FY 2024–25",
+      "Ministry of Commerce & Industry export/import statistics 2025"
+    ]
+  },
+
+  "flows": [
+
+    {
+      "id": "flow_crude_oil_hormuz_gulf",
+      "display_name": "Gulf crude oil via Hormuz → Indian west coast",
+      "direction": "IMPORT",
+      "commodity_category": "crude_oil",
+      "commodity_display": "Crude Oil (Gulf origin)",
+      "corridor": "hormuz",
+      "sub_corridors": ["Persian Gulf", "Strait of Hormuz", "Arabian Sea"],
+      "origin_countries": ["Iraq", "Saudi Arabia", "UAE", "Kuwait", "Oman", "Bahrain"],
+      "destination_ports": ["mundra", "deendayal_kandla", "sikka_jamnagar", "new_mangalore"],
+      "primary_receiving_port": "mundra",
+      "exposure": {
+        "level": "critical",
+        "pct_of_india_total_commodity_imports": 42,
+        "pct_range": { "low": 40, "high": 85 },
+        "annual_value_usd_bn": 80,
+        "annual_volume_mmt": 110,
+        "note": "Iraq alone is India's largest single crude supplier; Saudi/UAE follow. ~42% is the conservative mid-range estimate; wider analyses put Gulf-origin crude (all of which transits Hormuz) at 80%+ of India's crude mix."
+      },
+      "disruption_impact": {
+        "closure_scenario": "Hormuz closure",
+        "affected_refinery_capacity_mmtpa": 180,
+        "affected_refineries": ["IOCL Panipat", "IOCL Mathura", "BPCL Kochi", "HPCL Visakhapatnam", "Reliance Jamnagar", "MRPL Mangaluru"],
+        "days_to_impact_with_spr": 64,
+        "days_to_impact_without_spr": 7,
+        "price_impact_estimate": "Brent +$8–15/bbl per major escalation event (historical reference: 2025 US-Iran standoff +8%)"
+      },
+      "alternative_sources_if_disrupted": [
+        { "origin": "Nigeria / Angola (West Africa)", "route": "Direct Cape of Good Hope", "additional_days": 8, "volume_available_mbd": 0.3 },
+        { "origin": "USA (WTI/Gulf Coast)", "route": "Cape of Good Hope", "additional_days": 22, "volume_available_mbd": 0.2 },
+        { "origin": "Russia (ESPO blend, Urals)", "route": "Chennai–Vladivostok / direct", "additional_days": 5, "volume_available_mbd": 0.5 }
+      ],
+      "tags": ["energy_security", "strategic", "sprs_relevant"]
+    },
+
+    {
+      "id": "flow_lng_hormuz_qatar",
+      "display_name": "LNG from Qatar/Gulf via Hormuz",
+      "direction": "IMPORT",
+      "commodity_category": "lng",
+      "commodity_display": "LNG (Liquefied Natural Gas — Qatar/Gulf origin)",
+      "corridor": "hormuz",
+      "sub_corridors": ["Persian Gulf", "Strait of Hormuz", "Arabian Sea"],
+      "origin_countries": ["Qatar", "UAE", "Oman"],
+      "destination_ports": ["mundra", "deendayal_kandla", "new_mangalore", "jnpa_nhava_sheva"],
+      "primary_receiving_port": "mundra",
+      "exposure": {
+        "level": "high",
+        "pct_of_india_total_commodity_imports": 50,
+        "annual_value_usd_bn": 12,
+        "annual_volume_mmt": 25,
+        "note": "Qatar is India's largest LNG supplier. All Qatar LNG exits via Hormuz."
+      },
+      "disruption_impact": {
+        "closure_scenario": "Hormuz closure",
+        "affected_sectors": ["Power generation", "Fertilizer production (feedstock)", "City gas distribution"],
+        "price_impact_estimate": "LNG spot premiums +30–50% during major supply disruption"
+      },
+      "alternative_sources_if_disrupted": [
+        { "origin": "USA (Sabine Pass / Freeport LNG)", "route": "Cape of Good Hope", "additional_days": 22 },
+        { "origin": "Australia (NWS / Pluto LNG)", "route": "Via Indian Ocean direct", "additional_days": 4 }
+      ],
+      "tags": ["energy_security", "strategic"]
+    },
+
+    {
+      "id": "flow_lpg_hormuz_gulf",
+      "display_name": "LPG from Gulf via Hormuz",
+      "direction": "IMPORT",
+      "commodity_category": "lpg",
+      "commodity_display": "LPG (Liquefied Petroleum Gas — Gulf origin)",
+      "corridor": "hormuz",
+      "sub_corridors": ["Persian Gulf", "Strait of Hormuz", "Arabian Sea"],
+      "origin_countries": ["Saudi Arabia", "UAE", "Kuwait", "Qatar"],
+      "destination_ports": ["mundra", "deendayal_kandla", "new_mangalore", "jnpa_nhava_sheva"],
+      "primary_receiving_port": "deendayal_kandla",
+      "exposure": {
+        "level": "critical",
+        "pct_of_india_total_commodity_imports": 90,
+        "annual_value_usd_bn": 8,
+        "annual_volume_mmt": 14,
+        "note": "India imports ~90% of its LPG from Gulf countries — all transiting Hormuz. Domestic LPG (subsidized cooking fuel for ~300 million households) is critically dependent."
+      },
+      "disruption_impact": {
+        "closure_scenario": "Hormuz closure",
+        "affected_sectors": ["Domestic cooking fuel supply", "300mn+ rural/urban households on Ujjwala Yojana scheme"],
+        "political_sensitivity": "extremely_high"
+      },
+      "tags": ["energy_security", "strategic", "high_political_sensitivity"]
+    },
+
+    {
+      "id": "flow_textiles_suez_eu",
+      "display_name": "Textiles & Apparel exports via Red Sea/Suez → EU",
+      "direction": "EXPORT",
+      "commodity_category": "textiles_apparel",
+      "commodity_display": "Textiles & Apparel",
+      "corridor": "red_sea_suez",
+      "sub_corridors": ["Arabian Sea", "Red Sea", "Bab-el-Mandeb", "Suez Canal", "Mediterranean"],
+      "origin_ports": ["jnpa_nhava_sheva", "mundra", "vo_chidambaranar_tuticorin", "chennai"],
+      "primary_origin_port": "jnpa_nhava_sheva",
+      "destination_regions": ["European Union", "UK", "US East Coast (partial)"],
+      "destination_countries_top": ["Germany", "UK", "Italy", "France", "Netherlands", "Spain"],
+      "exposure": {
+        "level": "high",
+        "pct_of_commodity_exports_via_suez": 70,
+        "annual_value_usd_bn": 14,
+        "annual_volume_mmt": 4,
+        "note": "~70% of India's textile/apparel exports to EU go via Suez. EU accounts for ~25% of India's total garment exports."
+      },
+      "disruption_impact": {
+        "closure_scenario": "Red Sea / Suez disruption",
+        "additional_transit_days_via_cape": 12,
+        "additional_freight_cost_per_container_usd": 2500,
+        "annual_revenue_at_risk_usd_bn": 10,
+        "impact_note": "Lead-time-sensitive; retailers placing seasonal orders will shift sourcing to Bangladesh/Vietnam if Indian transit times increase too much"
+      },
+      "alternative_routes_if_disrupted": ["cape_of_good_hope"],
+      "tags": ["high_value_export", "employment_linked", "eu_trade"]
+    },
+
+    {
+      "id": "flow_pharma_suez_eu_us",
+      "display_name": "Pharmaceuticals exports via Red Sea/Suez → EU & US",
+      "direction": "EXPORT",
+      "commodity_category": "pharmaceuticals",
+      "commodity_display": "Pharmaceuticals (drug formulations, APIs)",
+      "corridor": "red_sea_suez",
+      "sub_corridors": ["Arabian Sea", "Red Sea", "Bab-el-Mandeb", "Suez Canal", "Mediterranean"],
+      "origin_ports": ["jnpa_nhava_sheva", "mundra", "chennai"],
+      "primary_origin_port": "jnpa_nhava_sheva",
+      "destination_regions": ["European Union", "USA (East Coast — primarily air freight, but sea supplement)"],
+      "exposure": {
+        "level": "high",
+        "pct_of_commodity_exports_via_suez": 55,
+        "annual_value_usd_bn": 13,
+        "note": "India is 'pharmacy of the world' — largest supplier of generic drugs globally. EU is the top sea-freight destination. High-value drugs often shift to air freight during disruptions."
+      },
+      "disruption_impact": {
+        "closure_scenario": "Red Sea / Suez disruption",
+        "sensitivity": "medium — high-value drugs shift to air; bulk generics are more price-sensitive",
+        "air_freight_cost_multiple_vs_sea": 6,
+        "annual_revenue_at_risk_sea_routes_usd_bn": 7
+      },
+      "alternative_routes_if_disrupted": ["cape_of_good_hope"],
+      "tags": ["high_value_export", "strategic_sector", "eu_trade", "us_trade"]
+    },
+
+    {
+      "id": "flow_gems_jewelry_suez",
+      "display_name": "Gems, Jewelry & Gold exports via Red Sea/Suez",
+      "direction": "EXPORT",
+      "commodity_category": "gems_jewelry",
+      "commodity_display": "Gems, Diamonds & Gold Jewelry",
+      "corridor": "red_sea_suez",
+      "sub_corridors": ["Arabian Sea", "Red Sea", "Bab-el-Mandeb", "Suez Canal"],
+      "origin_ports": ["jnpa_nhava_sheva", "mundra"],
+      "destination_regions": ["EU", "UAE (re-export hub)", "USA", "Hong Kong"],
+      "exposure": {
+        "level": "moderate",
+        "pct_of_commodity_exports_via_suez": 40,
+        "annual_value_usd_bn": 12,
+        "note": "Much of gems & jewelry trade moves by air due to high value/low volume. Sea freight portion (larger consignments) is Suez-exposed."
+      },
+      "alternative_routes_if_disrupted": ["cape_of_good_hope"],
+      "tags": ["high_value_export"]
+    },
+
+    {
+      "id": "flow_electronics_malacca_china",
+      "display_name": "Electronics & Machinery imports via Malacca → China/ASEAN",
+      "direction": "IMPORT",
+      "commodity_category": "electronics_machinery",
+      "commodity_display": "Electronics, Electrical Machinery & Computers",
+      "corridor": "malacca",
+      "sub_corridors": ["Bay of Bengal", "Andaman Sea", "Strait of Malacca", "South China Sea"],
+      "origin_countries": ["China", "South Korea", "Japan", "Vietnam", "Malaysia", "Taiwan"],
+      "destination_ports": ["jnpa_nhava_sheva", "chennai", "mundra", "kolkata_haldia"],
+      "primary_receiving_port": "jnpa_nhava_sheva",
+      "exposure": {
+        "level": "high",
+        "pct_of_india_total_commodity_imports": 65,
+        "annual_value_usd_bn": 42,
+        "note": "China alone (~16–17% of India's imports) supplies the majority of electronics/machinery; almost all China-India sea freight transits Malacca. India runs a ~$100bn trade deficit with China, concentrated in electronics/machinery."
+      },
+      "disruption_impact": {
+        "closure_scenario": "Malacca disruption",
+        "alternative_routes": ["lombok_strait", "sunda_strait"],
+        "additional_transit_days_lombok": 2,
+        "additional_cost_pct": 5
+      },
+      "alternative_routes_if_disrupted": ["lombok_strait", "sunda_strait"],
+      "tags": ["china_trade", "manufacturing_supply_chain", "import_heavy"]
+    },
+
+    {
+      "id": "flow_coal_malacca_indonesia_australia",
+      "display_name": "Thermal & Coking Coal imports via Malacca/Bay of Bengal",
+      "direction": "IMPORT",
+      "commodity_category": "coal",
+      "commodity_display": "Coal (Thermal & Coking)",
+      "corridor": "malacca",
+      "sub_corridors": ["Indian Ocean", "Bay of Bengal", "Andaman Sea", "Strait of Malacca (partial)"],
+      "origin_countries": ["Indonesia", "Australia", "South Africa"],
+      "destination_ports": ["paradip", "kolkata_haldia", "visakhapatnam", "chennai", "vo_chidambaranar_tuticorin"],
+      "primary_receiving_port": "paradip",
+      "exposure": {
+        "level": "moderate",
+        "pct_of_india_total_commodity_imports": 35,
+        "annual_value_usd_bn": 18,
+        "annual_volume_mmt": 120,
+        "note": "Indonesian coal (thermal) does not always transit Malacca — direct Bay of Bengal route available. Australian coal (coking) for steel is the primary Malacca-transiting volume."
+      },
+      "alternative_routes_if_disrupted": ["lombok_strait", "sunda_strait"],
+      "tags": ["power_sector", "steel_sector", "bulk_cargo"]
+    },
+
+    {
+      "id": "flow_apis_malacca_china",
+      "display_name": "Active Pharmaceutical Ingredients (APIs) from China via Malacca",
+      "direction": "IMPORT",
+      "commodity_category": "active_pharmaceutical_ingredients",
+      "commodity_display": "Active Pharmaceutical Ingredients (APIs)",
+      "corridor": "malacca",
+      "sub_corridors": ["South China Sea", "Strait of Malacca", "Bay of Bengal"],
+      "origin_countries": ["China"],
+      "destination_ports": ["jnpa_nhava_sheva", "mundra", "chennai"],
+      "primary_receiving_port": "jnpa_nhava_sheva",
+      "exposure": {
+        "level": "critical",
+        "pct_of_india_total_commodity_imports": 68,
+        "annual_value_usd_bn": 4,
+        "note": "India sources ~68% of its bulk drug APIs from China. This is a strategic vulnerability for India's pharma export competitiveness — any Malacca/China supply disruption flows through to India's pharma export capacity."
+      },
+      "disruption_impact": {
+        "closure_scenario": "Malacca disruption or China supply shock",
+        "downstream_impact": "Indian pharma industry cannot produce generic drugs → affects India's $27bn pharma export sector",
+        "strategic_sensitivity": "high"
+      },
+      "alternative_routes_if_disrupted": ["lombok_strait"],
+      "tags": ["strategic_sector", "china_dependency", "pharma_supply_chain"]
+    },
+
+    {
+      "id": "flow_iron_ore_export_east",
+      "display_name": "Iron Ore exports → China/Japan via Bay of Bengal",
+      "direction": "EXPORT",
+      "commodity_category": "iron_ore",
+      "commodity_display": "Iron Ore",
+      "corridor": "malacca",
+      "sub_corridors": ["Bay of Bengal", "Andaman Sea", "South China Sea (via Malacca or Lombok)"],
+      "origin_ports": ["paradip", "visakhapatnam", "kolkata_haldia"],
+      "primary_origin_port": "paradip",
+      "destination_countries": ["China", "Japan", "South Korea"],
+      "exposure": {
+        "level": "moderate",
+        "pct_of_commodity_exports_via_malacca_corridor": 60,
+        "annual_value_usd_bn": 3.5,
+        "annual_volume_mmt": 35
+      },
+      "alternative_routes_if_disrupted": ["lombok_strait", "sunda_strait"],
+      "tags": ["bulk_cargo", "steel_sector"]
+    },
+
+    {
+      "id": "flow_petroleum_products_export",
+      "display_name": "Refined Petroleum Product exports (multi-corridor)",
+      "direction": "EXPORT",
+      "commodity_category": "petroleum_products_refined",
+      "commodity_display": "Refined Petroleum Products (diesel, jet fuel, petcoke)",
+      "corridor": "red_sea_suez",
+      "secondary_corridors": ["hormuz", "malacca"],
+      "sub_corridors": ["Arabian Sea", "Red Sea/Suez (to EU)", "Persian Gulf adjacent (to Middle East)"],
+      "origin_ports": ["mundra", "jnpa_nhava_sheva", "sikka_jamnagar", "new_mangalore", "paradip"],
+      "primary_origin_port": "mundra",
+      "destination_regions": ["EU", "Middle East", "Africa", "Southeast Asia"],
+      "exposure": {
+        "level": "high",
+        "pct_of_commodity_exports_suez": 40,
+        "annual_value_usd_bn": 30,
+        "note": "India's #1 export category by value — India imports crude (partly via Hormuz), refines, and re-exports products. Suez disruption hits European-destined petroleum product exports."
+      },
+      "alternative_routes_if_disrupted": ["cape_of_good_hope"],
+      "tags": ["top_export", "energy_trade", "strategic"]
+    },
+
+    {
+      "id": "flow_gold_imports_uae",
+      "display_name": "Gold imports from UAE/Switzerland (multi-route)",
+      "direction": "IMPORT",
+      "commodity_category": "gold_precious_metals",
+      "commodity_display": "Gold & Precious Metals",
+      "corridor": "red_sea_suez",
+      "secondary_corridors": ["hormuz"],
+      "sub_corridors": ["Arabian Sea (UAE direct)", "Red Sea/Suez (Swiss/European origin)"],
+      "origin_countries": ["UAE", "Switzerland", "South Africa"],
+      "destination_ports": ["jnpa_nhava_sheva", "mundra"],
+      "primary_receiving_port": "jnpa_nhava_sheva",
+      "exposure": {
+        "level": "moderate",
+        "pct_of_india_total_commodity_imports": 14,
+        "annual_value_usd_bn": 35,
+        "note": "Gold is India's #2 import category by value (~14% of imports). UAE is the top origin (and re-export hub). Much arrives by air freight; sea freight volumes are the at-risk portion."
+      },
+      "alternative_routes_if_disrupted": ["cape_of_good_hope"],
+      "tags": ["high_value_import", "luxury", "financial_market_linked"]
+    },
+
+    {
+      "id": "flow_crude_west_africa",
+      "display_name": "Crude Oil from West Africa (Cape of Good Hope direct)",
+      "direction": "IMPORT",
+      "commodity_category": "crude_oil",
+      "commodity_display": "Crude Oil (West Africa — Nigeria, Angola)",
+      "corridor": null,
+      "sub_corridors": ["South Atlantic", "Cape of Good Hope", "Indian Ocean", "Arabian Sea"],
+      "corridor_note": "This flow does NOT transit any major chokepoint — it is an alternative/diversification source used even in normal times, and the primary near-term alternative to Gulf crude if Hormuz is disrupted.",
+      "origin_countries": ["Nigeria", "Angola", "Equatorial Guinea", "Congo"],
+      "destination_ports": ["mundra", "deendayal_kandla", "jnpa_nhava_sheva"],
+      "primary_receiving_port": "mundra",
+      "exposure": {
+        "level": "low",
+        "pct_of_india_total_crude_imports": 12,
+        "annual_value_usd_bn": 18,
+        "note": "Nigeria and Angola already supply ~12% of India's crude — can be scaled up as a Hormuz disruption response, constrained by tanker availability and refinery crude compatibility."
+      },
+      "tags": ["diversification_source", "hormuz_alternative", "west_africa"]
+    }
+  ]
+}

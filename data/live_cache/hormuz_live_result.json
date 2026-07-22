@@ -1,0 +1,120 @@
+{
+  "corridor": "hormuz",
+  "display_name": "Strait of Hormuz",
+  "data_freshness": "live",
+  "as_of": "2026-07-22T10:08:04.182380+00:00",
+  "pull_window": {
+    "start": "2026-07-01",
+    "end": "2026-07-22"
+  },
+  "current_score": 54.35,
+  "risk_tier": "moderate",
+  "trend": [
+    {
+      "date": "2026-07-02",
+      "mah_score": 53.57,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-06",
+      "mah_score": 53.58,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-07",
+      "mah_score": 53.56,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-08",
+      "mah_score": 54.59,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-09",
+      "mah_score": 53.99,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-10",
+      "mah_score": 53.91,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-13",
+      "mah_score": 54.97,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-14",
+      "mah_score": 55.69,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-15",
+      "mah_score": 55.81,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-16",
+      "mah_score": 55.43,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-17",
+      "mah_score": 57.92,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-20",
+      "mah_score": 1366.03,
+      "event_count": 1,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-21",
+      "mah_score": 53.56,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-22",
+      "mah_score": 54.35,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    }
+  ],
+  "top_articles": [
+    {
+      "date": "2026-07-20",
+      "url": "https://www.newsday.com/business/stocks-market-ai-oil-iran-war-t87017",
+      "keyword": "Persian Gulf tanker"
+    }
+  ],
+  "error": null
+}

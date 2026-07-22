@@ -1,0 +1,255 @@
+{
+  "_metadata": {
+    "description": "The four maritime chokepoints critical to India's trade. India exposure figures drawn from PRD Section 7.1, PPAC, ICRA (2024), and hackathon brief. Verify against current MoPNG/PPAC data before finalising the deck.",
+    "last_updated": "2026-07-06",
+    "sources": [
+      "PRD Section 7.1 — India Trade Corridor Resilience",
+      "PPAC (Petroleum Planning & Analysis Cell, MoPNG)",
+      "ICRA 2024 estimate on Suez Canal exposure",
+      "EIA Global Chokepoints 2024",
+      "Hackathon brief — ET AI Hackathon 2.0"
+    ],
+    "coordinate_note": "Coordinates mark the approximate center of the navigable channel / strait. Use for map pin placement, not precise navigation."
+  },
+
+  "chokepoints": {
+
+    "hormuz": {
+      "id": "hormuz",
+      "display_name": "Strait of Hormuz",
+      "short_name": "Hormuz",
+      "region": "Persian Gulf",
+      "coordinates": {
+        "lat": 26.5667,
+        "lon": 56.2500,
+        "label": "Center of navigable channel, Hormuz"
+      },
+      "boundary_points": [
+        { "lat": 26.7000, "lon": 55.9000, "label": "Iranian side (Qeshm Island)" },
+        { "lat": 26.1500, "lon": 56.4000, "label": "Omani side (Musandam Peninsula)" }
+      ],
+      "geography": {
+        "width_km": 38,
+        "width_nautical_miles": 21,
+        "navigable_channel_width_nautical_miles": 6,
+        "flanking_countries": ["Iran", "Oman", "UAE"],
+        "connects": ["Persian Gulf", "Gulf of Oman", "Arabian Sea"]
+      },
+      "global_trade_throughput": {
+        "oil_barrels_per_day_million": 20.5,
+        "share_of_global_oil_trade_pct": 20,
+        "share_of_global_lng_trade_pct": 25,
+        "note": "~20–21 million bbl/day as of 2024 EIA data; also a major LNG corridor (Qatar → Asia/Europe)"
+      },
+      "india_exposure": {
+        "crude_oil_imports_pct_via_hormuz": 42,
+        "crude_oil_exposure_range": { "low": 40, "high": 85, "note": "40–45% is the hackathon brief's cited figure; some analyses put India's Gulf-origin crude share (which overwhelmingly transits Hormuz) at 80–85%. Use 40–45% as the conservative/defensible estimate in the deck." },
+        "lng_imports_pct_via_hormuz": 50,
+        "lpg_imports_pct_via_hormuz": 90,
+        "crude_import_value_usd_bn_annual": 80,
+        "affected_indian_ports": ["mundra", "deendayal_kandla", "sikka_jamnagar", "new_mangalore"],
+        "key_import_commodities": ["crude_oil", "lng", "lpg", "naphtha", "jet_fuel_feedstock"],
+        "key_supplier_countries": ["Iraq", "Saudi Arabia", "UAE", "Kuwait", "Qatar", "Oman"]
+      },
+      "risk_profile": {
+        "priority": 1,
+        "volatility": "very_high",
+        "current_status": "elevated",
+        "key_threat_actors": ["Iran", "Iran-aligned militias"],
+        "historical_incidents": [
+          {
+            "year": 2019,
+            "event": "Oil tanker attacks in Gulf of Oman attributed to Iran",
+            "impact": "Insurance premiums spiked; temporary rerouting pressure"
+          },
+          {
+            "year": 2023,
+            "event": "Iran seizure of vessels; US-Iran standoffs",
+            "impact": "Heightened military presence; shipping risk premium elevated"
+          },
+          {
+            "year": 2025,
+            "event": "US-Iran standoff — Brent crude +8% in a single session",
+            "impact": "Major price spike; shipping insurance surcharge increases"
+          },
+          {
+            "year": 2026,
+            "event": "US-Israel-Iran hostilities; near-halt of shipping at points",
+            "impact": "Effective near-shutdown at peak tension; SPR drawdown discussions"
+          }
+        ],
+        "closure_impact_india": {
+          "estimated_days_to_feel_impact": 7,
+          "sprs_cover_days": 64,
+          "estimated_cost_per_day_usd_mn": 300,
+          "note": "India's SPR (Strategic Petroleum Reserve) at Visakhapatnam, Padur, and Mangaluru holds ~64 days of net imports"
+        }
+      },
+      "gdelt_config_key": "hormuz"
+    },
+
+    "red_sea_suez": {
+      "id": "red_sea_suez",
+      "display_name": "Red Sea / Bab-el-Mandeb / Suez Canal",
+      "short_name": "Suez/Red Sea",
+      "region": "Red Sea & East Mediterranean",
+      "coordinates": {
+        "lat": 12.5833,
+        "lon": 43.4667,
+        "label": "Bab-el-Mandeb strait center (primary chokepoint)"
+      },
+      "sub_nodes": [
+        {
+          "name": "Bab-el-Mandeb",
+          "lat": 12.5833, "lon": 43.4667,
+          "width_km": 29,
+          "note": "Literal bottle-neck between Yemen and Djibouti/Eritrea — direct Houthi attack zone since 2023"
+        },
+        {
+          "name": "Suez Canal (southern entry)",
+          "lat": 29.9500, "lon": 32.5500,
+          "note": "Port Suez / Great Bitter Lake entry"
+        },
+        {
+          "name": "Suez Canal (northern entry — Port Said)",
+          "lat": 31.2653, "lon": 32.3019,
+          "note": "Mediterranean exit/entry"
+        }
+      ],
+      "boundary_points": [
+        { "lat": 12.4500, "lon": 43.3200, "label": "Djibouti/Eritrea side" },
+        { "lat": 12.7000, "lon": 43.5800, "label": "Yemen side" }
+      ],
+      "geography": {
+        "width_km": 29,
+        "width_nautical_miles": 16,
+        "bab_el_mandeb_navigable_channel_nm": 3,
+        "suez_canal_length_km": 193,
+        "flanking_countries": ["Yemen", "Djibouti", "Eritrea"],
+        "connects": ["Red Sea", "Gulf of Aden", "Indian Ocean", "Mediterranean Sea (via Suez)"]
+      },
+      "global_trade_throughput": {
+        "oil_barrels_per_day_million": 9.2,
+        "share_of_global_oil_trade_pct": 9,
+        "share_of_global_trade_overall_pct": 12,
+        "container_teus_per_year_million": 20,
+        "note": "~9–11% of global maritime oil; ~12% of all global trade by value transits this corridor"
+      },
+      "india_exposure": {
+        "merchandise_exports_pct_via_suez": 33,
+        "merchandise_exports_range": { "low": 30, "high": 35 },
+        "total_foreign_trade_pct_icra": 35,
+        "export_destinations_dependent": {
+          "EU": { "share_of_india_exports_pct": 17, "note": "India's 2nd largest export market" },
+          "US_east_coast": { "share_of_india_exports_pct": 8, "note": "Portion of US trade routed via Suez vs. Cape" }
+        },
+        "key_export_commodities": ["textiles_apparel", "pharmaceuticals", "gems_jewelry", "engineering_goods", "petroleum_products_refined", "rice_agri"],
+        "key_import_commodities": ["crude_oil_some_volumes", "coal", "machinery", "chemicals"],
+        "affected_indian_ports": ["jnpa_nhava_sheva", "mundra", "chennai", "vo_chidambaranar_tuticorin", "new_mangalore"]
+      },
+      "risk_profile": {
+        "priority": 2,
+        "volatility": "very_high",
+        "current_status": "actively_disrupted",
+        "key_threat_actors": ["Houthis (Yemen)", "Iran-backed proxies"],
+        "historical_incidents": [
+          {
+            "year_range": "2023-2025",
+            "event": "Sustained Houthi missile, drone, and drone-boat attacks on commercial vessels in the Red Sea",
+            "impact": "Major shipping lines rerouted around Cape of Good Hope; freight rates surged 200–300%; India's export lead times extended"
+          },
+          {
+            "year": 2024,
+            "event": "Suez Canal transits dropped ~42% vs 2023 baseline due to Houthi threat",
+            "impact": "Cape of Good Hope rerouting became the de-facto norm for many carriers; Egypt's canal revenues fell sharply"
+          }
+        ],
+        "closure_impact_india": {
+          "estimated_additional_transit_days_cape_reroute": 12,
+          "estimated_cost_per_rerouted_vessel_usd": 600000,
+          "freight_rate_spike_pct_observed_2024": 250,
+          "india_export_revenue_at_risk_usd_bn_annual": 95,
+          "note": "~$95bn of India's annual merchandise exports rely on this corridor (30–35% of ~$300bn total)"
+        }
+      },
+      "gdelt_config_key": "red_sea"
+    },
+
+    "malacca": {
+      "id": "malacca",
+      "display_name": "Strait of Malacca",
+      "short_name": "Malacca",
+      "region": "Southeast Asia",
+      "coordinates": {
+        "lat": 2.5000,
+        "lon": 101.5000,
+        "label": "Center of strait, near Melaka"
+      },
+      "boundary_points": [
+        { "lat": 1.2653, "lon": 103.8200, "label": "Singapore end (southeastern entry)" },
+        { "lat": 5.6300, "lon": 98.8000, "label": "Andaman Sea end (northwestern entry)" }
+      ],
+      "geography": {
+        "width_km_narrowest": 2.7,
+        "width_nautical_miles_narrowest": 1.5,
+        "length_km": 900,
+        "flanking_countries": ["Malaysia", "Indonesia", "Singapore"],
+        "connects": ["Indian Ocean (Andaman Sea)", "South China Sea", "Pacific Ocean"]
+      },
+      "global_trade_throughput": {
+        "oil_barrels_per_day_million": 16,
+        "share_of_global_trade_overall_pct": 30,
+        "container_teus_per_year_million": 40,
+        "note": "World's busiest shipping lane by vessel count; more a China/Japan/Korea oil dependency than India's. India's primary exposure is ASEAN merchandise trade."
+      },
+      "india_exposure": {
+        "priority_for_india": "secondary",
+        "merchandise_trade_pct_india_china_asean": 25,
+        "key_import_commodities": ["electronics", "electrical_machinery", "active_pharmaceutical_ingredients", "coal_indonesia", "palm_oil_malaysia", "rubber", "chemicals"],
+        "key_export_commodities": ["iron_ore", "pharmaceuticals", "cotton_yarn", "refined_petroleum"],
+        "key_trade_partners_via_malacca": ["China", "Japan", "South Korea", "Malaysia", "Indonesia", "Singapore", "Thailand", "Vietnam"],
+        "affected_indian_ports": ["chennai", "vo_chidambaranar_tuticorin", "visakhapatnam", "kolkata_haldia", "paradip"]
+      },
+      "risk_profile": {
+        "priority": 3,
+        "volatility": "moderate",
+        "current_status": "normal",
+        "key_threat_actors": ["Piracy (historically)", "Great-power competition (China/US)"],
+        "historical_incidents": [
+          {
+            "year_range": "2000s",
+            "event": "Peak piracy era in Malacca",
+            "impact": "Insurance surcharges; naval patrols established. Now well-patrolled; piracy sharply reduced."
+          }
+        ],
+        "closure_impact_india": {
+          "note": "Full closure is low-probability; congestion or partial disruption more likely. Primary impact would be on electronics/machinery import costs and coal supply from Indonesia.",
+          "estimated_cost_per_day_usd_mn": 80
+        }
+      },
+      "gdelt_config_key": null,
+      "gdelt_note": "Not yet wired into GDELT ingestion (PRD scope: Malacca is the lighter-weight third corridor). Add a 'malacca' entry to config/corridors.json for Step 2+ expansion."
+    },
+
+    "bab_el_mandeb": {
+      "id": "bab_el_mandeb",
+      "display_name": "Bab-el-Mandeb",
+      "short_name": "Bab-el-Mandeb",
+      "region": "Red Sea — Southern Gateway",
+      "coordinates": {
+        "lat": 12.5833,
+        "lon": 43.4667,
+        "label": "Strait center between Yemen and Djibouti"
+      },
+      "note": "Bab-el-Mandeb is bundled with the Suez/Red Sea corridor for risk-scoring purposes (same GDELT filter, same actors). Modelled here as a separate geographic node for map display — it's the physical chokepoint within the broader Red Sea/Suez corridor.",
+      "parent_corridor": "red_sea_suez",
+      "geography": {
+        "width_km": 29,
+        "width_nautical_miles": 16,
+        "flanking_countries": ["Yemen", "Djibouti", "Eritrea"],
+        "connects": ["Red Sea", "Gulf of Aden"]
+      },
+      "gdelt_config_key": "red_sea"
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "_metadata": {
+    "description": "India's import and export commodity composition by value (FY 2025). Used for impact quantification in Module 4 — when a corridor risk score exceeds a threshold, these figures translate the risk into rupee/dollar terms. Sources verified against Ministry of Commerce & Industry data.",
+    "last_updated": "2026-07-06",
+    "fiscal_year": "FY 2025 (April 2024 – March 2025)",
+    "value_unit": "USD Billion",
+    "sources": [
+      "Ministry of Commerce & Industry — DGCI&S data FY 2025",
+      "PRD Section 7.4 and 7.5",
+      "Commerce Ministry Press Release on trade statistics 2025",
+      "PPAC for crude oil and petroleum product figures"
+    ]
+  },
+
+  "trade_summary": {
+    "total_imports_usd_bn": 720,
+    "total_exports_usd_bn": 415,
+    "trade_deficit_merchandise_usd_bn": 305,
+    "note": "India runs a merchandise trade deficit of approximately $305B in FY 2025. Services exports (IT, BPO, remittances) help narrow the current account deficit."
+  },
+
+  "imports": {
+    "total_usd_bn": 720,
+    "top_import_partners": [
+      { "country": "China", "share_pct": 16.5, "value_usd_bn": 119, "note": "India's largest import partner; primarily electronics, machinery, chemicals" },
+      { "country": "UAE", "share_pct": 7.5, "value_usd_bn": 54, "note": "Gold re-export hub + petroleum products" },
+      { "country": "Russia", "share_pct": 8.0, "value_usd_bn": 58, "note": "Primarily discounted crude oil since 2022 sanctions; also fertilizers" },
+      { "country": "USA", "share_pct": 6.5, "value_usd_bn": 47, "note": "Machinery, electronics, aircraft, defence" },
+      { "country": "Saudi Arabia", "share_pct": 4.5, "value_usd_bn": 32, "note": "Crude oil, LPG, chemicals" },
+      { "country": "Iraq", "share_pct": 5.5, "value_usd_bn": 40, "note": "India's largest single crude oil supplier" },
+      { "country": "Singapore", "share_pct": 3.5, "value_usd_bn": 25, "note": "Electronics, refined products, chemicals" },
+      { "country": "South Korea", "share_pct": 2.5, "value_usd_bn": 18, "note": "Electronics, ships, machinery" },
+      { "country": "Japan", "share_pct": 2.0, "value_usd_bn": 14, "note": "Machinery, electronics, auto components" },
+      { "country": "Switzerland", "share_pct": 4.5, "value_usd_bn": 32, "note": "Primarily gold bullion" }
+    ],
+    "commodity_breakdown": [
+      {
+        "rank": 1,
+        "category": "mineral_fuels",
+        "display_name": "Mineral Fuels (Crude Oil, Natural Gas, Coal)",
+        "value_usd_bn": 207,
+        "share_of_imports_pct": 29,
+        "sub_items": [
+          { "item": "Crude petroleum oil", "value_usd_bn": 139, "corridor_exposure": "hormuz_critical", "note": "Single largest import item" },
+          { "item": "LNG", "value_usd_bn": 22, "corridor_exposure": "hormuz_high" },
+          { "item": "Coal (thermal + coking)", "value_usd_bn": 28, "corridor_exposure": "malacca_moderate" },
+          { "item": "LPG", "value_usd_bn": 10, "corridor_exposure": "hormuz_critical" },
+          { "item": "Petroleum products (naphtha, etc.)", "value_usd_bn": 8, "corridor_exposure": "hormuz_moderate" }
+        ]
+      },
+      {
+        "rank": 2,
+        "category": "gold_precious_stones",
+        "display_name": "Gold, Diamonds & Precious Stones/Pearls",
+        "value_usd_bn": 101,
+        "share_of_imports_pct": 14,
+        "sub_items": [
+          { "item": "Gold (bullion + coins)", "value_usd_bn": 57, "corridor_exposure": "red_sea_low_mostly_air_freight", "note": "Spiked in late 2025" },
+          { "item": "Diamonds (rough + cut)", "value_usd_bn": 28, "corridor_exposure": "red_sea_moderate" },
+          { "item": "Other precious stones", "value_usd_bn": 16 }
+        ]
+      },
+      {
+        "rank": 3,
+        "category": "electrical_machinery_electronics",
+        "display_name": "Electrical Machinery & Electronics",
+        "value_usd_bn": 86,
+        "share_of_imports_pct": 12,
+        "sub_items": [
+          { "item": "Telecom instruments (smartphones)", "value_usd_bn": 22, "corridor_exposure": "malacca_high" },
+          { "item": "Electronic components", "value_usd_bn": 28, "corridor_exposure": "malacca_high" },
+          { "item": "Computers & peripherals", "value_usd_bn": 18, "corridor_exposure": "malacca_high" },
+          { "item": "Solar cells / semiconductor", "value_usd_bn": 18, "corridor_exposure": "malacca_high" }
+        ]
+      },
+      {
+        "rank": 4,
+        "category": "machinery",
+        "display_name": "Machinery (Non-Electrical), Boilers, Nuclear Reactors",
+        "value_usd_bn": 58,
+        "share_of_imports_pct": 8,
+        "corridor_exposure": "malacca_high",
+        "note": "Primarily from China, Japan, Germany"
+      },
+      {
+        "rank": 5,
+        "category": "organic_chemicals",
+        "display_name": "Organic Chemicals",
+        "value_usd_bn": 29,
+        "share_of_imports_pct": 4,
+        "corridor_exposure": "malacca_moderate_red_sea_moderate",
+        "note": "APIs and chemical intermediates largely from China"
+      },
+      {
+        "rank": 6,
+        "category": "vegetable_oils",
+        "display_name": "Vegetable Oils (Palm, Sunflower, Soybean)",
+        "value_usd_bn": 18,
+        "share_of_imports_pct": 2.5,
+        "corridor_exposure": "malacca_moderate",
+        "note": "Palm oil from Malaysia/Indonesia; sunflower from Ukraine (Black Sea, not a chokepoint modeled here)"
+      },
+      {
+        "rank": 7,
+        "category": "fertilizers",
+        "display_name": "Fertilizers (Urea, DAP, MOP)",
+        "value_usd_bn": 14,
+        "share_of_imports_pct": 2.0,
+        "corridor_exposure": "hormuz_moderate_red_sea_moderate",
+        "note": "Urea from Middle East/Russia; DAP from Saudi Arabia; MOP from Canada/Russia"
+      },
+      {
+        "rank": 8,
+        "category": "transport_equipment",
+        "display_name": "Transport Equipment (Vehicles, Parts, Aircraft)",
+        "value_usd_bn": 18,
+        "share_of_imports_pct": 2.5,
+        "corridor_exposure": "malacca_moderate_red_sea_moderate"
+      },
+      {
+        "rank": 9,
+        "category": "plastics_rubber",
+        "display_name": "Plastics & Rubber",
+        "value_usd_bn": 14,
+        "share_of_imports_pct": 2.0,
+        "corridor_exposure": "malacca_moderate"
+      }
+    ]
+  },
+
+  "exports": {
+    "total_usd_bn": 415,
+    "top_export_partners": [
+      { "country": "USA", "share_pct": 22, "value_usd_bn": 92, "note": "India's #1 export destination; pharma, textiles, IT-linked goods, gems" },
+      { "country": "UAE", "share_pct": 7, "value_usd_bn": 29, "note": "Gold jewelry, petroleum products, machinery" },
+      { "country": "Netherlands", "share_pct": 4, "value_usd_bn": 17, "note": "Petroleum products re-export hub; pharma" },
+      { "country": "China", "share_pct": 4, "value_usd_bn": 17, "note": "Iron ore, cotton, organic chemicals" },
+      { "country": "UK", "share_pct": 3, "value_usd_bn": 12, "note": "Pharma, textiles, gems" },
+      { "country": "Bangladesh", "share_pct": 2.5, "value_usd_bn": 10, "note": "Cotton yarn, chemicals, machinery" },
+      { "country": "Germany", "share_pct": 2, "value_usd_bn": 8, "note": "Pharma, chemicals, machinery" },
+      { "country": "Singapore", "share_pct": 3, "value_usd_bn": 12, "note": "Petroleum products, electronics" },
+      { "country": "Saudi Arabia", "share_pct": 2, "value_usd_bn": 8, "note": "Engineering goods, food items" },
+      { "country": "Hong Kong", "share_pct": 2.5, "value_usd_bn": 10, "note": "Gems & jewelry re-export hub" }
+    ],
+    "commodity_breakdown": [
+      {
+        "rank": 1,
+        "category": "petroleum_products_refined",
+        "display_name": "Petroleum Products (Refined — Diesel, Jet Fuel, Petcoke, Naphtha)",
+        "value_usd_bn": 72,
+        "share_of_exports_pct": 17,
+        "corridor_exposure": "red_sea_high_hormuz_input",
+        "note": "India's #1 export category. India imports crude (via Hormuz), refines domestically, and exports products via Suez (EU) and direct (ASEAN/Africa). Bidirectional corridor risk."
+      },
+      {
+        "rank": 2,
+        "category": "telecom_smartphones",
+        "display_name": "Telecom Instruments & Smartphones",
+        "value_usd_bn": 18,
+        "share_of_exports_pct": 4.3,
+        "corridor_exposure": "red_sea_moderate",
+        "note": "Fast-growing — Apple/Foxconn iPhone assembly in India. Primarily to USA."
+      },
+      {
+        "rank": 3,
+        "category": "pharmaceuticals",
+        "display_name": "Pharmaceuticals (Drug Formulations, APIs, Medical Devices)",
+        "value_usd_bn": 27,
+        "share_of_exports_pct": 6.5,
+        "corridor_exposure": "red_sea_high",
+        "note": "India = pharmacy of the world. EU + USA are primary destinations. Suez is the primary sea route for EU-bound pharma."
+      },
+      {
+        "rank": 4,
+        "category": "electrical_machinery_equipment",
+        "display_name": "Electrical Machinery & Equipment",
+        "value_usd_bn": 12,
+        "share_of_exports_pct": 2.9,
+        "corridor_exposure": "red_sea_moderate"
+      },
+      {
+        "rank": 5,
+        "category": "gems_jewelry",
+        "display_name": "Gems, Diamonds & Jewelry",
+        "value_usd_bn": 28,
+        "share_of_exports_pct": 6.7,
+        "corridor_exposure": "red_sea_moderate",
+        "note": "India cuts ~90% of world's diamonds. Primarily exported to UAE (re-export hub), USA, Hong Kong."
+      },
+      {
+        "rank": 6,
+        "category": "textiles_apparel",
+        "display_name": "Textiles, Apparel & Cotton Products",
+        "value_usd_bn": 36,
+        "share_of_exports_pct": 8.7,
+        "corridor_exposure": "red_sea_high",
+        "note": "Primarily to EU, USA — almost all sea freight routed via Suez. Most sensitive to Red Sea disruption."
+      },
+      {
+        "rank": 7,
+        "category": "engineering_goods",
+        "display_name": "Engineering Goods (Machinery, Auto Components, Metal Products)",
+        "value_usd_bn": 38,
+        "share_of_exports_pct": 9.2,
+        "corridor_exposure": "red_sea_moderate"
+      },
+      {
+        "rank": 8,
+        "category": "rice_agricultural",
+        "display_name": "Rice, Agricultural Commodities & Marine Products",
+        "value_usd_bn": 18,
+        "share_of_exports_pct": 4.3,
+        "corridor_exposure": "red_sea_moderate",
+        "note": "India = world's largest rice exporter. African/Asian markets via Red Sea/direct Indian Ocean."
+      },
+      {
+        "rank": 9,
+        "category": "iron_ore",
+        "display_name": "Iron Ore & Steel",
+        "value_usd_bn": 10,
+        "share_of_exports_pct": 2.4,
+        "corridor_exposure": "malacca_moderate",
+        "note": "Primarily exported to China, Japan, South Korea via Bay of Bengal and Malacca/South China Sea."
+      },
+      {
+        "rank": 10,
+        "category": "chemicals",
+        "display_name": "Organic Chemicals & Chemical Products",
+        "value_usd_bn": 14,
+        "share_of_exports_pct": 3.4,
+        "corridor_exposure": "red_sea_moderate_malacca_moderate"
+      }
+    ]
+  },
+
+  "corridor_exposure_summary": {
+    "_note": "Quick-reference table linking each corridor to its annual India trade at risk. Used by Module 4 to generate the impact dollar figure when a corridor risk score spikes.",
+    "hormuz": {
+      "imports_at_risk_usd_bn": 170,
+      "exports_at_risk_usd_bn": 30,
+      "primary_import_category": "Crude oil ($139B) + LNG ($22B) + LPG ($10B)",
+      "primary_export_category": "Petroleum products (partial — depends on refinery input side)"
+    },
+    "red_sea_suez": {
+      "imports_at_risk_usd_bn": 80,
+      "exports_at_risk_usd_bn": 135,
+      "primary_import_category": "Machinery, chemicals, gold (European origin)",
+      "primary_export_category": "Textiles ($36B) + Pharma ($27B) + Petroleum products ($72B) + Gems ($28B)"
+    },
+    "malacca": {
+      "imports_at_risk_usd_bn": 130,
+      "exports_at_risk_usd_bn": 28,
+      "primary_import_category": "Electronics ($86B) + Machinery ($58B) + APIs + Coal",
+      "primary_export_category": "Iron ore, pharma, chemicals (to ASEAN/China)"
+    }
+  }
+}

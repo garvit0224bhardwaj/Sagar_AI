@@ -1,0 +1,296 @@
+{
+  "_metadata": {
+    "description": "Alternative rerouting options for India's trade when primary corridors are disrupted. Each route includes explicit cost/time tradeoffs for use in the Module 4 Rerouting/Scenario Engine. All figures are estimates; verify against current freight indices before use in the deck.",
+    "last_updated": "2026-07-06",
+    "sources": [
+      "PRD Section 7.2",
+      "Drewry Shipping Consultants (Cape reroute estimates)",
+      "FICCI/ICRA Red Sea impact reports 2024",
+      "IMO / INSTC documentation",
+      "MEA India — IMEC announcement 2023",
+      "UNCTAD shipping cost estimates"
+    ],
+    "cost_unit": "USD unless noted",
+    "distance_unit": "nautical miles (nm) unless noted"
+  },
+
+  "alternatives": {
+
+    "cape_of_good_hope": {
+      "id": "cape_of_good_hope",
+      "display_name": "Cape of Good Hope Reroute",
+      "short_name": "Cape Route",
+      "applicability": ["red_sea_suez"],
+      "trigger_corridors": ["red_sea_suez"],
+      "status": "operational_in_use",
+      "availability": "immediate",
+      "route_description": "Vessels bypass the Red Sea/Suez entirely and sail south along Africa's west coast, round the Cape of Good Hope (South Africa), then north-east to India/Europe.",
+      "waypoints": [
+        { "name": "Mumbai/JNPA departure", "lat": 18.9500, "lon": 72.9500 },
+        { "name": "Laccadive Sea passage", "lat": 10.0000, "lon": 73.0000 },
+        { "name": "Rounding Cape of Good Hope", "lat": -34.3568, "lon": 18.4724 },
+        { "name": "Atlantic / Rotterdam arrival", "lat": 51.9000, "lon": 4.4500 }
+      ],
+      "comparison": {
+        "vs_suez_route": {
+          "additional_distance_nm": 3500,
+          "additional_distance_range_nm": { "low": 3000, "high": 4000 },
+          "additional_transit_days": 12,
+          "additional_transit_days_range": { "low": 10, "high": 14 },
+          "additional_fuel_cost_per_vessel_usd": 400000,
+          "additional_fuel_cost_range_usd": { "low": 300000, "high": 600000 },
+          "additional_insurance_cost_per_vessel_usd": 50000,
+          "total_additional_cost_per_vessel_usd": 450000,
+          "total_additional_cost_range_usd": { "low": 350000, "high": 650000 }
+        }
+      },
+      "india_context": {
+        "already_in_use": true,
+        "usage_note": "Already used at scale since 2023–24 Red Sea crisis; has effectively become the default route for many major carriers serving Europe-India trade",
+        "impact_on_india_exports": "Textiles, pharma, gems/jewelry shipments to EU arriving 10–14 days later than pre-crisis baselines",
+        "freight_rate_impact_pct_observed": 250,
+        "note_on_india_imports": "Some crude oil from West Africa (Nigeria, Angola) already uses the Cape/direct route to India's west coast — less disruption on the import side from Hormuz"
+      },
+      "pros": ["Immediately available", "Well-established route", "No transit fees (vs Suez Canal tolls)", "Avoids war-risk zones"],
+      "cons": ["10–14 extra days", "Higher fuel burn", "Higher vessel wear", "Reduced fleet utilisation", "EU importers bear higher prices"],
+      "suitability_by_commodity": {
+        "textiles_apparel": "high",
+        "pharmaceuticals": "high",
+        "gems_jewelry": "high",
+        "perishables_agri": "low",
+        "crude_oil": "medium",
+        "containers_general": "high"
+      }
+    },
+
+    "instc": {
+      "id": "instc",
+      "display_name": "International North-South Transport Corridor (INSTC)",
+      "short_name": "INSTC",
+      "applicability": ["red_sea_suez"],
+      "trigger_corridors": ["red_sea_suez"],
+      "status": "partially_operational",
+      "availability": "medium_term",
+      "route_description": "Multimodal corridor: sea from Indian west coast ports → Iranian port of Bandar Abbas → rail/road through Iran → Caspian Sea → rail through Russia → Europe. Cuts 45–60 day Suez transit to ~23 days in theory.",
+      "waypoints": [
+        { "name": "Mumbai / JNPA", "lat": 18.9500, "lon": 72.9500 },
+        { "name": "Bandar Abbas, Iran", "lat": 27.1832, "lon": 56.2906 },
+        { "name": "Astara, Iran–Azerbaijan border", "lat": 38.4500, "lon": 48.8700 },
+        { "name": "Baku, Azerbaijan", "lat": 40.4093, "lon": 49.8671 },
+        { "name": "Aktau, Kazakhstan (Caspian crossing alt.)", "lat": 43.6500, "lon": 51.1700 },
+        { "name": "Moscow / St. Petersburg", "lat": 59.9343, "lon": 30.3351 }
+      ],
+      "comparison": {
+        "vs_suez_route": {
+          "transit_days_suez": 45,
+          "transit_days_instc_theoretical": 23,
+          "time_saving_days": 22,
+          "distance_saving_pct": 30,
+          "cost_saving_pct_theoretical": 30
+        }
+      },
+      "constraints": [
+        "Western sanctions on Russia and Iran create financing/insurance difficulties for many carriers",
+        "Infrastructure gaps on the Iranian rail section",
+        "Multimodal transhipment complexity adds operational risk",
+        "Limited capacity vs. Suez volume",
+        "Not suitable for Hormuz-side crude disruption (requires transiting Iran)"
+      ],
+      "india_context": {
+        "volumes_using_instc_2024_mn_tonnes": 3.2,
+        "volumes_target_mn_tonnes": 15,
+        "key_commodities_suitable": ["steel", "machinery", "fertilizers", "dry_bulk", "pharmaceuticals"],
+        "india_russia_trade_relevance": "India-Russia trade (fertilizers, coal, crude in return direction) well-suited; Ukraine-conflict-era sanction complexities remain primary barrier"
+      },
+      "pros": ["Shorter transit time when operational", "Bypasses Suez tolls and Red Sea risk", "Connects India to Russian and Central Asian markets"],
+      "cons": ["Sanction risk for carriers/financiers", "Infrastructure gaps", "Not a volume-scale alternative yet", "Transits Hormuz exposure zone (Bandar Abbas leg)"],
+      "suitability_by_commodity": {
+        "steel": "high",
+        "machinery": "high",
+        "pharmaceuticals": "medium",
+        "crude_oil": "not_applicable",
+        "containers_general": "medium",
+        "fertilizers": "high"
+      }
+    },
+
+    "imec": {
+      "id": "imec",
+      "display_name": "India-Middle East-Europe Economic Corridor (IMEC)",
+      "short_name": "IMEC",
+      "applicability": ["red_sea_suez", "hormuz"],
+      "trigger_corridors": ["red_sea_suez", "hormuz"],
+      "status": "planned_early_stage",
+      "availability": "long_term_5_plus_years",
+      "route_description": "Sea + rail multimodal: India → UAE (sea) → Saudi Arabia / Jordan (rail) → Israel (rail) → Greece / Europe (sea). Announced at G20 New Delhi 2023.",
+      "waypoints": [
+        { "name": "Mumbai / JNPA", "lat": 18.9500, "lon": 72.9500 },
+        { "name": "Mundra", "lat": 22.8393, "lon": 69.7182 },
+        { "name": "Fujairah / Dubai, UAE", "lat": 25.1288, "lon": 56.3264 },
+        { "name": "Haifa, Israel", "lat": 32.8192, "lon": 34.9995 },
+        { "name": "Piraeus, Greece", "lat": 37.9399, "lon": 23.6441 }
+      ],
+      "comparison": {
+        "vs_suez_route": {
+          "transit_time_saving_pct_theoretical": 40,
+          "note": "Pre-feasibility estimate; no operational data yet"
+        }
+      },
+      "constraints": [
+        "Infrastructure does not yet exist — multi-billion dollar rail network in Saudi Arabia/Jordan under planning",
+        "Israel-Gaza/regional conflict complicates the Israeli corridor segment",
+        "G20 announcement 2023, but no binding construction timeline yet",
+        "Cannot be 'flipped on' in response to a near-term crisis — pure roadmap item",
+        "Bypasses Suez Canal but the UAE/Fujairah leg still requires crossing the Gulf (partial Hormuz adjacency)"
+      ],
+      "india_context": {
+        "announced_by": "India, USA, Saudi Arabia, UAE, EU, France, Germany, Italy at G20 New Delhi 2023",
+        "strategic_significance": "Positions India as a connectivity hub between Asia and Europe; reduces dependence on both Suez and Hormuz in the long run",
+        "key_commodities_suitable": ["containers_general", "electronics", "pharmaceuticals", "textiles"]
+      },
+      "pros": ["Bypasses Suez entirely", "Reduces transit time by up to 40% vs. Suez (theoretical)", "Multi-country political backing"],
+      "cons": ["Not operational", "No near-term timeline", "Israel segment complicated by geopolitics", "High capital cost"],
+      "suitability_by_commodity": {
+        "containers_general": "high_theoretical",
+        "crude_oil": "not_applicable",
+        "bulk_cargo": "low"
+      }
+    },
+
+    "chennai_vladivostok": {
+      "id": "chennai_vladivostok",
+      "display_name": "Chennai–Vladivostok Maritime Corridor",
+      "short_name": "Chennai–Vladivostok",
+      "applicability": ["malacca"],
+      "trigger_corridors": ["malacca"],
+      "status": "announced_limited_use",
+      "availability": "near_term",
+      "route_description": "Direct sea route from Chennai (Bay of Bengal) east through the Andaman Sea, bypassing Malacca via the Lombok Strait or Mindanao Sea, to Vladivostok (Russia's Pacific coast).",
+      "waypoints": [
+        { "name": "Chennai Port", "lat": 13.0827, "lon": 80.2961 },
+        { "name": "Port Blair, Andaman Islands (waypoint)", "lat": 11.6234, "lon": 92.7265 },
+        { "name": "Lombok Strait (Malacca alternative)", "lat": -8.7500, "lon": 115.7500 },
+        { "name": "Vladivostok, Russia", "lat": 43.1056, "lon": 131.8735 }
+      ],
+      "distance_nm": 5600,
+      "comparison": {
+        "vs_malacca_route": {
+          "additional_distance_nm": 800,
+          "additional_transit_days": 3,
+          "note": "Route largely eastbound away from Malacca; primarily an alternative for Russia/East Asia trade, not a Malacca bypass for Europe-bound cargo"
+        }
+      },
+      "india_context": {
+        "key_commodities_suitable": ["coal", "fertilizers", "machinery", "textiles"],
+        "india_russia_relevance": "Growing India-Russia trade post-2022 sanctions on Russia; India importing discounted Russian crude via this corridor (though crude typically goes via Hormuz/west coast)",
+        "announced": "2019, MOU between Indian Ports Association and FESCO (Russia)"
+      },
+      "pros": ["Connects India directly to Russian Far East and North Pacific", "Shorter than going via Suez for Russia trade", "Avoids Malacca and Suez for Russia-bound cargo"],
+      "cons": ["Limited to Russia/East Asia trade", "Not a substitute for the Suez corridor for EU trade", "Sanction complexities for Russian trade"],
+      "suitability_by_commodity": {
+        "coal": "high",
+        "fertilizers": "high",
+        "textiles": "medium",
+        "crude_oil": "low",
+        "containers_general": "low"
+      }
+    },
+
+    "lombok_strait": {
+      "id": "lombok_strait",
+      "display_name": "Lombok Strait (Malacca Alternative)",
+      "short_name": "Lombok Strait",
+      "applicability": ["malacca"],
+      "trigger_corridors": ["malacca"],
+      "status": "operational_alternative",
+      "availability": "immediate",
+      "route_description": "Passage between Bali and Lombok islands, Indonesia — allows large vessels (VLCCs, large bulk carriers) that cannot traverse the shallow Malacca Strait to access the Pacific from the Indian Ocean.",
+      "waypoints": [
+        { "name": "Lombok Strait center", "lat": -8.7500, "lon": 115.7500 },
+        { "name": "Bali (west)", "lat": -8.4095, "lon": 115.1889 },
+        { "name": "Lombok (east)", "lat": -8.5833, "lon": 116.1167 }
+      ],
+      "comparison": {
+        "vs_malacca_strait": {
+          "additional_distance_nm": 1000,
+          "additional_transit_days": 2,
+          "depth_advantage": "Lombok can handle VLCCs and ULCCs (>200,000 DWT); Malacca limited to ~250,000 DWT at high tide",
+          "note": "Slightly longer but suitable for larger vessels"
+        }
+      },
+      "pros": ["Deeper — suitable for VLCCs and large bulk carriers", "Avoids Malacca congestion", "Well-charted route"],
+      "cons": ["~1,000 nm longer than Malacca", "2 extra days transit", "Higher fuel costs"],
+      "suitability_by_commodity": {
+        "crude_oil_vlcc": "high",
+        "coal_bulk": "high",
+        "containers": "medium",
+        "lng": "high"
+      }
+    },
+
+    "sunda_strait": {
+      "id": "sunda_strait",
+      "display_name": "Sunda Strait (Malacca Alternative)",
+      "short_name": "Sunda Strait",
+      "applicability": ["malacca"],
+      "trigger_corridors": ["malacca"],
+      "status": "operational_secondary",
+      "availability": "immediate",
+      "route_description": "Passage between Sumatra and Java, Indonesia — shorter than Lombok but shallower and narrows to 24 km; higher navigational risk for large vessels.",
+      "waypoints": [
+        { "name": "Sunda Strait center", "lat": -6.0000, "lon": 105.8000 },
+        { "name": "Sumatra (north side)", "lat": -5.5000, "lon": 105.2500 },
+        { "name": "Java (south side)", "lat": -6.1000, "lon": 105.8500 }
+      ],
+      "comparison": {
+        "vs_malacca_strait": {
+          "additional_distance_nm": 100,
+          "additional_transit_days": 0.5,
+          "depth_constraint_m": 20,
+          "note": "Shorter than Lombok but not suitable for VLCCs due to shallow draft; seismic activity (Krakatau) adds minor navigational risk"
+        }
+      },
+      "pros": ["Very short detour from Malacca route", "Avoids Malacca congestion", "Quick reroute"],
+      "cons": ["Shallow (max ~20m depth) — no VLCCs or large bulk carriers", "Seismic/volcanic risk (Krakatau area)", "Narrow at 24km — high collision risk in bad weather"],
+      "suitability_by_commodity": {
+        "crude_oil_vlcc": "not_suitable",
+        "coal_bulk_large": "not_suitable",
+        "containers_medium": "medium",
+        "general_cargo": "high"
+      }
+    },
+
+    "sprs_drawdown": {
+      "id": "sprs_drawdown",
+      "display_name": "India Strategic Petroleum Reserve (SPR) Drawdown",
+      "short_name": "SPR Drawdown",
+      "applicability": ["hormuz"],
+      "trigger_corridors": ["hormuz"],
+      "status": "operational",
+      "availability": "immediate",
+      "route_description": "Not a rerouting option — a domestic buffer measure. India's 3 underground SPR caverns provide emergency crude buffer when Hormuz-origin supplies are disrupted.",
+      "spr_locations": [
+        { "name": "Visakhapatnam", "lat": 17.6868, "lon": 83.2185, "capacity_mmt": 0.9, "capacity_days_of_imports": 10 },
+        { "name": "Padur (near New Mangalore)", "lat": 12.9800, "lon": 74.9200, "capacity_mmt": 2.5, "capacity_days_of_imports": 28 },
+        { "name": "Mangaluru", "lat": 12.8697, "lon": 74.8425, "capacity_mmt": 1.5, "capacity_days_of_imports": 17 }
+      ],
+      "total_capacity_mmt": 5.33,
+      "total_cover_days": 64,
+      "drawdown_rate_mmt_per_day": 0.083,
+      "comparison": {
+        "note": "SPR is a bridge measure, not a substitute — 64 days buys time to diversify supply sources, negotiate alternative crude contracts (West Africa, US, Canada), and arrange for rerouting of existing tankers"
+      },
+      "india_context": {
+        "current_fill_status": "Not publicly disclosed in real-time; approximately 5 MMT (100% fill) per government announcements",
+        "supplement_options": [
+          "Crude from Nigeria/Angola (direct Cape route to west coast ports)",
+          "US WTI crude (via Cape of Good Hope — longer haul)",
+          "Russian ESPO blend (via Chennai–Vladivostok corridor)",
+          "Demand-side measures: fuel conservation, refinery run cuts"
+        ]
+      },
+      "pros": ["Immediately available", "No logistics changes needed", "Full government control"],
+      "cons": ["Fixed capacity — 64 days maximum", "Not a long-term solution", "Refill cost risk if crude prices spike during crisis"]
+    }
+  }
+}

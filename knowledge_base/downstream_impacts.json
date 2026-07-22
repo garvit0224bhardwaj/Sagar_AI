@@ -1,0 +1,103 @@
+{
+  "_metadata": {
+    "description": "Qualitative mapping of 1st-order commodity disruptions to 2nd and 3rd-order domestic economic impacts. Used by the Recommendation Engine to generate the cascading impact chain.",
+    "schema": "Dictionary keyed by commodity_category. Values contain primary_downstream_sectors (list of strings) and cascading_effects (list of strings).",
+    "sources": [
+      "Economic linkage assumptions based on standard industrial input-output mapping",
+      "PRD Section 7.5 — India macro dependencies"
+    ]
+  },
+  "impacts": {
+    "crude_oil": {
+      "primary_downstream_sectors": ["Refining & Petrochemicals", "Transportation & Logistics", "Agriculture"],
+      "cascading_effects": [
+        "Domestic fuel price inflation driving up national freight and logistics costs.",
+        "Margin compression for OMCs (Oil Marketing Companies) if retail price hikes are delayed.",
+        "Increased input costs for agriculture sector via diesel usage for irrigation and transport."
+      ]
+    },
+    "lng": {
+      "primary_downstream_sectors": ["Power Generation", "Fertilizer Production", "City Gas Distribution"],
+      "cascading_effects": [
+        "Feedstock shortages for domestic urea/fertilizer manufacturing, risking agricultural yields.",
+        "Grid instability or increased reliance on coal in gas-dependent power clusters (e.g., Gujarat).",
+        "Price hikes for industrial PNG users (ceramics, glass manufacturing)."
+      ]
+    },
+    "lpg": {
+      "primary_downstream_sectors": ["Domestic Households", "Commercial Hospitality"],
+      "cascading_effects": [
+        "Immediate political sensitivity due to subsidized cooking fuel (Ujjwala Yojana) shortages.",
+        "Cost inflation for commercial restaurants and hospitality sector."
+      ]
+    },
+    "textiles_apparel": {
+      "primary_downstream_sectors": ["Retail Export MSMEs", "Cotton Farming", "Logistics (Export)"],
+      "cascading_effects": [
+        "Loss of seasonal fashion orders to competing nations (Bangladesh, Vietnam) due to transit delays.",
+        "Inventory buildup and working capital stress for domestic MSME manufacturers.",
+        "Downstream employment risks in key clusters (Tirupur, Surat)."
+      ]
+    },
+    "pharmaceuticals": {
+      "primary_downstream_sectors": ["Global Healthcare Supply", "Domestic Formulation Manufacturing"],
+      "cascading_effects": [
+        "Erosion of market share in US/EU generics markets if delivery reliability drops.",
+        "Forced shift to expensive air-freight, wiping out margins for low-cost bulk generics."
+      ]
+    },
+    "active_pharmaceutical_ingredients": {
+      "primary_downstream_sectors": ["Domestic Pharmaceuticals", "Healthcare"],
+      "cascading_effects": [
+        "Production halts for essential generic medicines (antibiotics, antipyretics) in India.",
+        "National health security risk due to critical drug shortages.",
+        "Secondary failure of finished pharmaceutical exports to EU/US."
+      ]
+    },
+    "electronics_machinery": {
+      "primary_downstream_sectors": ["Consumer Electronics", "Automotive", "Capital Goods"],
+      "cascading_effects": [
+        "Assembly line stoppages for domestic smartphone and consumer appliance manufacturing.",
+        "Delayed capital expenditure projects due to unavailable industrial machinery.",
+        "Component shortages halting domestic EV and auto manufacturing."
+      ]
+    },
+    "coal": {
+      "primary_downstream_sectors": ["Power Generation", "Steel Manufacturing", "Cement"],
+      "cascading_effects": [
+        "Coking coal shortages threatening blast furnace operations in the steel sector.",
+        "Increased thermal coal prices straining coastal power plants reliant on imported blends.",
+        "Construction sector slowdown due to higher steel and cement costs."
+      ]
+    },
+    "petroleum_products_refined": {
+      "primary_downstream_sectors": ["Export Revenues", "Refinery Margins"],
+      "cascading_effects": [
+        "Reduced Gross Refining Margins (GRMs) for domestic private/PSU refiners.",
+        "Widening of national trade deficit as a top export earner is constrained.",
+        "Storage tank capacity limits reached, forcing crude processing slowdowns."
+      ]
+    },
+    "iron_ore": {
+      "primary_downstream_sectors": ["Mining", "Bulk Shipping"],
+      "cascading_effects": [
+        "Revenue loss for domestic mining sector (Odisha, Goa).",
+        "Overcapacity in domestic bulk shipping routes."
+      ]
+    },
+    "gems_jewelry": {
+      "primary_downstream_sectors": ["Luxury Retail", "Diamond Polishing MSMEs"],
+      "cascading_effects": [
+        "Significant employment impact in Surat diamond cutting/polishing clusters.",
+        "Working capital tied up in delayed high-value transit."
+      ]
+    },
+    "gold_precious_metals": {
+      "primary_downstream_sectors": ["Jewelry Manufacturing", "Financial Services"],
+      "cascading_effects": [
+        "Supply constraints for domestic festive/wedding season jewelry demand.",
+        "Slight impact on domestic bullion markets and gold-backed financial instruments."
+      ]
+    }
+  }
+}

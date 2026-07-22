@@ -1,0 +1,165 @@
+{
+  "corridor": "red_sea",
+  "display_name": "Red Sea / Suez",
+  "data_freshness": "live",
+  "as_of": "2026-07-22T08:47:50.727242+00:00",
+  "pull_window": {
+    "start": "2026-07-01",
+    "end": "2026-07-22"
+  },
+  "current_score": 10162.76,
+  "risk_tier": "high",
+  "trend": [
+    {
+      "date": "2026-07-02",
+      "mah_score": 7996.69,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-06",
+      "mah_score": 7996.2,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-07",
+      "mah_score": 8022.47,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-08",
+      "mah_score": 8068.89,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-09",
+      "mah_score": 8049.07,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-10",
+      "mah_score": 8045.67,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-13",
+      "mah_score": 8078.93,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-14",
+      "mah_score": 8094.62,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-15",
+      "mah_score": 8097.01,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-16",
+      "mah_score": 8089.23,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-17",
+      "mah_score": 8131.81,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-20",
+      "mah_score": 8004.93,
+      "event_count": 0,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-21",
+      "mah_score": 12616.37,
+      "event_count": 4,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    },
+    {
+      "date": "2026-07-22",
+      "mah_score": 10162.76,
+      "event_count": 15,
+      "avg_goldstein": 0.0,
+      "escalation_velocity": 0.0
+    }
+  ],
+  "top_articles": [
+    {
+      "date": "2026-07-22",
+      "url": "http://www.econotimes.com/Saudi-Oil-Tankers-Reverse-Course-as-Houthi-Threats-Disrupt-Red-Sea-Shipping-1747378",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://timesofindia.indiatimes.com/world/middle-east/tankers-with-saudi-crude-turn-back-as-houthis-open-new-front-in-us-iran-war/articleshow/132549752.cms",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://www.klcc.org/npr-news/2026-07-21/amid-u-s-iran-war-houthis-declare-a-blockade-of-another-key-strait-bab-el-mandeb",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://www.southcarolinapublicradio.org/news/2026-07-21/amid-u-s-iran-war-houthis-declare-a-blockade-of-another-key-strait-bab-el-mandeb",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://www.kedm.org/npr-news/2026-07-21/amid-u-s-iran-war-houthis-declare-a-blockade-of-another-key-strait-bab-el-mandeb",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://www.rappler.com/world/middle-east/tankers-saudi-crude-turn-back-houthis-open-new-front-us-iran-war/",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://foreignpolicy.com/2026/07/21/iran-war-oil-markets-crude-prices-hormuz-strait-reserves-houthi-blockade-united-states-saudi-arabia/",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://www.businesstimes.com.sg/international/global/tankers-carrying-saudi-crude-turn-back-red-sea-houthis-open-new-front-us-iran-war",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://www.freemalaysiatoday.com/category/world/2026/07/22/saudi-crude-tankers-turn-back-as-houthis-open-new-front-in-us-iran-war",
+      "keyword": "Bab-el-Mandeb"
+    },
+    {
+      "date": "2026-07-22",
+      "url": "https://www.asiaone.com/asia/asian-refiners-look-suez-canal-move-saudi-oil-amid-houthi-shipping-threats",
+      "keyword": "Bab-el-Mandeb"
+    }
+  ],
+  "error": null
+}

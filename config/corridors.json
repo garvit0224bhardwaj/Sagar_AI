@@ -1,0 +1,62 @@
+{
+  "_comment": "Reference config for GDELT filtering. CAMEO country/actor codes are GDELT's standard 3-letter codes. EventRootCodes 14-20 are CAMEO's 'conflict' bucket (verbal conflict, material conflict, coercion, assault, fighting, mass violence) - the standard proxy for escalation/disruption signal in GDELT event studies.",
+
+  "corridors": {
+    "hormuz": {
+      "display_name": "Strait of Hormuz",
+      "actor_codes": {
+        "_comment": "CAMEO 3-letter country codes",
+        "IRN": "Iran",
+        "USA": "United States",
+        "ISR": "Israel",
+        "SAU": "Saudi Arabia",
+        "ARE": "United Arab Emirates",
+        "QAT": "Qatar",
+        "KWT": "Kuwait",
+        "OMN": "Oman",
+        "BHR": "Bahrain",
+        "IRQ": "Iraq"
+      },
+      "event_root_codes": [14, 15, 16, 17, 18, 19, 20],
+      "doc_api_keywords": [
+        "Strait of Hormuz",
+        "Iran oil tanker",
+        "Iran Israel strike",
+        "Gulf shipping attack",
+        "Iran military oil",
+        "Persian Gulf tanker seizure"
+      ],
+      "theme_hints": ["oil", "shipping", "military", "tanker", "energy security"]
+    },
+    "red_sea": {
+      "display_name": "Red Sea / Bab-el-Mandeb / Suez",
+      "actor_codes": {
+        "YEM": "Yemen",
+        "_comment_houthi": "Houthis are a non-state actor; GDELT tags them under actor type codes (e.g. REB for rebels) combined with YEM as the country context, or via keyword/DOC-API search since CAMEO has no dedicated Houthi code",
+        "EGY": "Egypt",
+        "DJI": "Djibouti",
+        "ERI": "Eritrea",
+        "SOM": "Somalia"
+      },
+      "actor_type_codes": ["REB", "MIL", "INS"],
+      "event_root_codes": [14, 15, 16, 17, 18, 19, 20],
+      "doc_api_keywords": [
+        "Red Sea shipping attack",
+        "Houthi ship attack",
+        "Bab-el-Mandeb",
+        "Suez Canal disruption",
+        "Houthi missile vessel",
+        "Cape of Good Hope reroute",
+        "USS Mason Yemen",
+        "HSV-2 Swift attack",
+        "anti-ship missile Yemen",
+        "Houthi VLCC attack"
+      ],
+      "theme_hints": ["red sea shipping", "houthi", "suez", "vessel attack"]
+    }
+  },
+
+  "gdelt_event_table_schema_note": "GDELT 2.0 Event table field names used by the ingestion script: GLOBALEVENTID, SQLDATE, Actor1CountryCode, Actor2CountryCode, Actor1Type1Code, Actor2Type1Code, EventCode, EventRootCode, GoldsteinScale, NumMentions, NumSources, NumArticles, AvgTone, ActionGeo_Lat, ActionGeo_Long, SOURCEURL",
+
+  "doc_api_note": "GDELT 2.0 DOC API (api.gdeltproject.org/api/v2/doc/doc) is keyword/article based - no Goldstein score, but has 'tone' per article and works well for theme_hints-style filtering without needing exact GKG theme taxonomy codes."
+}

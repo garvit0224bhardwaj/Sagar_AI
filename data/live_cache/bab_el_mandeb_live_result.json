@@ -1,0 +1,169 @@
+{
+  "corridor": "bab_el_mandeb",
+  "display_name": "Bab-el-Mandeb",
+  "data_freshness": "cached",
+  "as_of": "2026-07-22T09:35:47.120614+00:00",
+  "pull_window": {
+    "start": "2026-07-01",
+    "end": "2026-07-22"
+  },
+  "current_score": 45.0,
+  "risk_tier": "moderate",
+  "trend": [
+    {
+      "date": "2026-07-02",
+      "mah_score": 35.0,
+      "event_count": 12,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-03",
+      "mah_score": 36.0,
+      "event_count": 13,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-04",
+      "mah_score": 37.0,
+      "event_count": 14,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-05",
+      "mah_score": 38.0,
+      "event_count": 15,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-06",
+      "mah_score": 39.0,
+      "event_count": 16,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-07",
+      "mah_score": 35.0,
+      "event_count": 17,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-08",
+      "mah_score": 36.0,
+      "event_count": 18,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-09",
+      "mah_score": 37.0,
+      "event_count": 19,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-10",
+      "mah_score": 38.0,
+      "event_count": 20,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-11",
+      "mah_score": 39.0,
+      "event_count": 21,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-12",
+      "mah_score": 35.0,
+      "event_count": 22,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-13",
+      "mah_score": 36.0,
+      "event_count": 23,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-14",
+      "mah_score": 37.0,
+      "event_count": 24,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-15",
+      "mah_score": 38.0,
+      "event_count": 25,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-16",
+      "mah_score": 39.0,
+      "event_count": 26,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-17",
+      "mah_score": 35.0,
+      "event_count": 27,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-18",
+      "mah_score": 36.0,
+      "event_count": 28,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-19",
+      "mah_score": 37.0,
+      "event_count": 29,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-20",
+      "mah_score": 38.0,
+      "event_count": 30,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-21",
+      "mah_score": 39.0,
+      "event_count": 31,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    },
+    {
+      "date": "2026-07-22",
+      "mah_score": 35.0,
+      "event_count": 32,
+      "avg_goldstein": -2.5,
+      "escalation_velocity": 0.1
+    }
+  ],
+  "top_articles": [
+    {
+      "date": "2026-07-22",
+      "url": "https://maritime-news.com/bab_el_mandeb-traffic",
+      "keyword": "Bab-el-Mandeb shipping"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,164 @@
+{
+  "tiers": [
+    {
+      "name": "Low",
+      "min_score": 0,
+      "max_score": 39
+    },
+    {
+      "name": "Moderate",
+      "min_score": 40,
+      "max_score": 69
+    },
+    {
+      "name": "High",
+      "min_score": 70,
+      "max_score": 9999
+    }
+  ],
+  "rules": [
+    {
+      "id": "hormuz_crude_high_risk_v1",
+      "corridor": "hormuz",
+      "commodities": ["crude_oil", "lng", "lpg"],
+      "min_tier": "High",
+      "actions": [
+        {
+          "option": "Initiate Strategic Petroleum Reserve (ISPRL) Drawdown Protocols",
+          "tradeoff_note": "Authorizes 15-day buffer release from Mangalore & Visakhapatnam caverns",
+          "is_reroute": false
+        },
+        {
+          "option": "Deploy Naval Escort Convoys (Operation Sankalp)",
+          "tradeoff_note": "Coordinates Indian Navy frigate escorts for high-value crude tankers in Arabian Sea",
+          "is_reroute": false
+        },
+        {
+          "option": "Contract Spot Crude Submissions from West Africa & US Gulf",
+          "tradeoff_note": "Shifts procurement contracts away from Gulf terminals to unblock coastal refiners",
+          "is_reroute": false
+        }
+      ]
+    },
+    {
+      "id": "hormuz_crude_mod_risk_v1",
+      "corridor": "hormuz",
+      "commodities": ["crude_oil", "lng", "lpg"],
+      "min_tier": "Moderate",
+      "actions": [
+        {
+          "option": "Initiate Strategic Petroleum Reserve (ISPRL) Drawdown Protocols",
+          "tradeoff_note": "Pre-positions 15-day reserve drawdown for coastal refineries (Mundra, Kochi, Mangalore)",
+          "is_reroute": false
+        },
+        {
+          "option": "Deploy Naval Escort Convoys (Operation Sankalp)",
+          "tradeoff_note": "Escorts Indian-flagged LNG and crude tankers through Gulf of Oman",
+          "is_reroute": false
+        }
+      ]
+    },
+    {
+      "id": "red_sea_textiles_high_risk_v1",
+      "corridor": "red_sea",
+      "commodities": ["textiles_apparel", "pharmaceuticals", "gems_jewelry"],
+      "min_tier": "High",
+      "actions": [
+        {
+          "option": "Cape of Good Hope Diversion",
+          "route_id": "cape_of_good_hope",
+          "tradeoff_note": "Reroutes containerized export cargo around Africa with bunkering at Port Louis",
+          "is_reroute": true
+        },
+        {
+          "option": "Strategic Air Freight Subsidies for Pharma Exports",
+          "tradeoff_note": "Air bridges high-priority API and finished medicine shipments to EU/US",
+          "is_reroute": false
+        }
+      ]
+    },
+    {
+      "id": "red_sea_textiles_mod_risk_v1",
+      "corridor": "red_sea",
+      "commodities": ["textiles_apparel", "pharmaceuticals", "gems_jewelry"],
+      "min_tier": "Moderate",
+      "actions": [
+        {
+          "option": "Cape of Good Hope Diversion",
+          "route_id": "cape_of_good_hope",
+          "tradeoff_note": "Alternative container routing for high-value export cargoes",
+          "is_reroute": true
+        },
+        {
+          "option": "Pre-Book Bunkering & Transshipment Slots at Port Louis",
+          "tradeoff_note": "Locks in feeder vessel capacity ahead of congestion spikes",
+          "is_reroute": false
+        }
+      ]
+    },
+    {
+      "id": "hormuz_default_high",
+      "corridor": "hormuz",
+      "commodities": ["*"],
+      "min_tier": "High",
+      "actions": [
+        {
+          "option": "Initiate Strategic Petroleum Reserve (ISPRL) Drawdown Protocols",
+          "tradeoff_note": "Emergency crude release for national energy security",
+          "is_reroute": false
+        },
+        {
+          "option": "Contract Spot Crude Submissions from West Africa & US Gulf",
+          "tradeoff_note": "Shifts procurement to Atlantic basin suppliers",
+          "is_reroute": false
+        }
+      ]
+    },
+    {
+      "id": "red_sea_default_high",
+      "corridor": "red_sea",
+      "commodities": ["*"],
+      "min_tier": "High",
+      "actions": [
+        {
+          "option": "Cape of Good Hope Diversion",
+          "route_id": "cape_of_good_hope",
+          "tradeoff_note": "Immediate reroute for all containerized cargo",
+          "is_reroute": true
+        }
+      ]
+    },
+    {
+      "id": "hormuz_default_mod",
+      "corridor": "hormuz",
+      "commodities": ["*"],
+      "min_tier": "Moderate",
+      "actions": [
+        {
+          "option": "Initiate Strategic Petroleum Reserve (ISPRL) Drawdown Protocols",
+          "tradeoff_note": "Pre-positions 15-day reserve drawdown for coastal refineries",
+          "is_reroute": false
+        },
+        {
+          "option": "Deploy Naval Escort Convoys (Operation Sankalp)",
+          "tradeoff_note": "Escorts Indian-flagged tankers through Gulf of Oman",
+          "is_reroute": false
+        }
+      ]
+    },
+    {
+      "id": "red_sea_default_mod",
+      "corridor": "red_sea",
+      "commodities": ["*"],
+      "min_tier": "Moderate",
+      "actions": [
+        {
+          "option": "Cape of Good Hope Diversion",
+          "route_id": "cape_of_good_hope",
+          "tradeoff_note": "Alternative container routing for high-value export cargoes",
+          "is_reroute": true
+        }
+      ]
+    }
+  ]
+}
